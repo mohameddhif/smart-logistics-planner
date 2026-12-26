@@ -29,3 +29,11 @@ Ce dépôt couvre les questions 1 à 5.
 ## Graine
 G = (somme des numéros d'inscription Esprit, chiffres seuls) mod 10000.
 Chaque groupe a donc son propre entrepôt : remplacez 2026 par votre G.
+
+Pour changer de graine :
+1. mettre le nouveau G dans `comparaison_q4.py` et `diagonales.py` ;
+2. redessiner l'entrepôt (ici pour G = 1234) :
+   `python3 -c "from entrepot import construire; construire(1234).afficher(fichier='docs/entrepot_1234.png')"` ;
+3. lancer `python3 comparaison_q4.py` et reporter les chiffres dans `docs/explications.md`
+   (avec k, le nombre de passages et la figure BFS / DFS) ;
+4. mettre à jour la première ligne et l'image de ce README.

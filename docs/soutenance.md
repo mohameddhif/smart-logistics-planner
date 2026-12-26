@@ -17,7 +17,8 @@
 | Plus de boucles | l'argument de `ouvrir_passages` dans `construire` |
 | Diagonales | voir `diagonales.py` |
 
-Après un changement de coût ou de rayon, les tests des 22 et 18 cases échouent : c'est normal.
+Après un changement de coût, de rayon ou de centres, `test_couts` et `test_regles_de_cout` peuvent
+échouer : c'est normal, ils vérifient les règles du sujet.
 
 ## Diagonales et heuristiques (partie 2)
 Avec des diagonales au même coût qu'un pas, Manhattan peut surestimer le coût restant : elle n'est

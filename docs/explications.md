@@ -19,8 +19,14 @@ l'empile, sinon on dépile (retour arrière).
 arbre, donc sans boucle.
 
 ## Ouvrir des passages (Q4)
-k = 40 + (G mod 31) murs sont abattus. Dans un labyrinthe parfait il n'y a qu'un chemin simple entre
-deux cases. Les nouveaux passages créent des boucles, donc plusieurs chemins.
+k = 40 + (G mod 31) murs sont abattus, soit k = 51 pour G = 2026.
+
+**Combien de chemins sans détour entre deux cases ?** Dans un labyrinthe parfait (un arbre) : exactement
+un. Après ouverture : 434 passages pour 384 cases, soit 434 − 384 + 1 = 51 boucles indépendantes (autant
+que de murs abattus). Il existe alors plusieurs chemins entre de nombreux couples de cases.
+
+**Pourquoi est-ce indispensable pour la partie 2 ?** Avec un seul chemin possible, BFS, DFS, coût
+uniforme et A* renverraient tous le même trajet : seul le nombre de cases explorées changerait.
 
 Résultats avec G = 2026, du quai (0) à la zone A (1) :
 
@@ -32,8 +38,11 @@ Résultats avec G = 2026, du quai (0) à la zone A (1) :
 | ouvert | DFS | 103 | 124 |
 
 Sur le labyrinthe parfait, les deux trouvent le même chemin car il n'y en a qu'un. Sur l'entrepôt
-ouvert, BFS trouve le moins de pas, DFS suit la première branche qui aboutit. Sans boucles, la
-partie 2 n'aurait rien à comparer.
+ouvert, BFS trouve le moins de pas, DFS suit la première branche qui aboutit.
+
+![BFS en bleu (45 pas), DFS en orange (103 pas)](q4_bfs_dfs_2026.png)
+
+*Entrepôt ouvert : BFS en bleu (45 pas), DFS en orange (103 pas).*
 
 ## Coûts (Q5)
 On paie la case dans laquelle on entre. Encombrée = 3 (22 cases), glissante = 2 (18 cases, 5 % des
