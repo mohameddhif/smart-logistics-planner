@@ -1,5 +1,7 @@
 # Partie 2 : le robot en route (questions 6 à 11, 24 points)
 
+Questions 6 à 10 : membre 2. Question 11 : membre 1.
+
 ## À écrire (noms imposés par le sujet)
 | Question | Fonction |
 |---|---|
@@ -14,6 +16,19 @@ Chaque recherche renvoie `(chemin, cout, nb_explores)`.
 
 `partie1/comparaison_q4.py` contient des versions simples de `bfs` et `dfs` qui ne renvoient que le
 chemin : écrivez les vôtres ici.
+
+## Cases explorées (convention entre les membres 1 et 2)
+La signature imposée renvoie seulement le **nombre** de cases explorées, mais la question 11 demande de
+les **dessiner**. Chaque recherche (BFS, DFS, coût uniforme, A*, glouton) accepte donc en plus un
+argument facultatif `explores=None`. Si on passe une liste, la fonction y ajoute chaque case retirée de
+la frontière, dans l'ordre :
+
+    explores = []
+    chemin, cout, nb_explores = bfs(entrepot, depart, arrivee, explores=explores)
+    assert len(explores) == nb_explores
+    entrepot.afficher(chemins=[chemin], explores=explores)
+
+Sans cet argument, l'appel reste exactement celui du sujet.
 
 ## Ce que vous utilisez
     from graine import G

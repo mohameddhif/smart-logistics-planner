@@ -1,5 +1,7 @@
 # Partie 5 (bonus) : Branch and Bound (question 24, +5 points)
 
+Question 24 : membre 4.
+
 ## À écrire
 - `branch_and_bound(M)` : élaguer dès que `cout_partiel >= meilleur_cout`, avec `meilleur_cout`
   initialisé par le plus proche voisin ;

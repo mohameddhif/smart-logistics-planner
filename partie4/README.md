@@ -1,5 +1,7 @@
 # Partie 4 : le rayonnage (questions 19 à 23, 22 points)
 
+Questions 19 à 22 : membre 5. Question 23 : membre 4.
+
 Cette partie ne dépend d'aucune autre : vous pouvez commencer tout de suite.
 
 ## À écrire (noms imposés par le sujet)

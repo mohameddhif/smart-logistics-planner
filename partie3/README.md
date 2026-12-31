@@ -1,5 +1,7 @@
 # Partie 3 : la grande tournée (questions 12 à 18, 30 points)
 
+Questions 12 à 16 : membre 3. Questions 17 et 18 : membre 4.
+
 ## À écrire (noms imposés par le sujet)
 | Question | Fonction |
 |---|---|

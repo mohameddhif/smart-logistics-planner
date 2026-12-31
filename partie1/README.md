@@ -1,5 +1,7 @@
 # Partie 1 : le plan de l'entrepôt (questions 1 à 5)
 
+Questions 1 à 5 : membre 1.
+
 ## Lancer (depuis la racine du dépôt)
     python3 -m partie1.test_partie1      # tests
     python3 -m partie1.comparaison_q4    # BFS / DFS (question 4)

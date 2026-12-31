@@ -1,4 +1,5 @@
 """Tests de la partie 1 : python3 -m partie1.test_partie1 (depuis la racine)"""
+from graine import G as GRAINE
 from partie1.comparaison_q4 import bfs, dfs
 from partie1.entrepot import POINTS, Entrepot, construire
 from partie1.pile_file import File, Pile
@@ -136,8 +137,8 @@ def test_affichage(G):
 if __name__ == "__main__":
     test_pile_ordre_lifo(); test_pile_sommet_ne_retire_pas(); test_pile_vide()
     test_file()
-    for G in (0, 2026, 9999):
+    for G in (GRAINE, 0, 9999):  # la graine du groupe, puis les deux extrêmes
         test_labyrinthe_parfait(G); test_couts(G)
         test_regles_de_cout(G); test_comparaison_q4(G)
-    test_affichage(2026)
+    test_affichage(GRAINE)
     print("Tous les tests passent.")
