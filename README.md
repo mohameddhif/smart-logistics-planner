@@ -1,39 +1,58 @@
 G = 2026  (PROVISOIRE : à remplacer par la graine du groupe)
 
-# Smart Logistics Planner, Partie 1 : le plan de l'entrepôt
+# Smart Logistics Planner
 
 Projet de Problem Solving & Algorithm Engineering (ESPRIT, 1C IA).
-Ce dépôt couvre les questions 1 à 5.
+Un entrepôt, un robot, une journée de travail.
 
-![Entrepôt généré avec G = 2026](docs/entrepot_2026.png)
+![Entrepôt généré avec G = 2026](partie1/docs/entrepot_2026.png)
+
+## Répartition
+
+| Dossier | Sujet | Questions | Points | Membre | État |
+|---|---|---|---|---|---|
+| [`partie1/`](partie1/) | Le plan de l'entrepôt | 1 à 5 | 14 | à compléter | fait |
+| [`partie2/`](partie2/) | Le robot en route | 6 à 11 | 24 | à compléter | à faire |
+| [`partie3/`](partie3/) | La grande tournée | 12 à 18 | 30 | à compléter | à faire |
+| [`partie4/`](partie4/) | Le rayonnage | 19 à 23 | 22 | à compléter | à faire |
+| [`partie5_bonus/`](partie5_bonus/) | Branch and Bound | 24 | +5 | à compléter | à faire |
+
+À la soutenance, chacun peut être interrogé sur n'importe quelle partie : lisez le code des autres.
+
+## Ce qui est partagé
+
+| Fichier | Écrit par | Utilisé par |
+|---|---|---|
+| `graine.py` (G) | tout le groupe | toutes les parties |
+| `partie1/entrepot.py` | partie 1 | parties 2 et 3 |
+| `partie1/pile_file.py` | partie 1 | partie 2 |
+| `partie2/` : `a_star`, `h_manhattan` | partie 2 | partie 3 |
+| `partie3/` : `plus_proche_voisin`, `held_karp` | partie 3 | partie 5 |
+| `README.md`, `.gitignore` | tout le groupe | tout le groupe |
+
+La partie 4 ne dépend d'aucune autre.
+
+On importe le code d'une autre partie, on ne le copie pas :
+
+    from graine import G
+    from partie1.entrepot import POINTS, construire
 
 ## Lancer
+
+Toutes les commandes se lancent depuis la racine du dépôt (le dossier de ce README) :
+
     pip install matplotlib
-    python3 test_partie1.py      # tests
-    python3 comparaison_q4.py    # BFS / DFS (question 4)
-    python3 -c "from entrepot import construire; construire(2026).afficher()"
+    python3 -m partie1.test_partie1
 
-## Fichiers
-| Fichier | Contenu |
-|---|---|
-| `pile_file.py` | Q1 et Q2 : Pile, File à deux piles |
-| `entrepot.py` | Q3 à Q5 : génération, passages, coûts, affichage |
-| `comparaison_q4.py` | Q4 : comparaison BFS / DFS |
-| `diagonales.py` | exemple de modification en direct |
-| `test_partie1.py` | tests |
+## Travailler à cinq
 
-## Documentation
-- [Explications et analyses](docs/explications.md)
-- [Préparer la soutenance](docs/soutenance.md)
+- Chacun modifie son dossier. Pour un fichier d'une autre partie, demandez à son auteur.
+- Ne renommez pas une fonction utilisée par une autre partie sans prévenir.
+- `git pull` avant de commencer, puis de petits commits.
 
 ## Graine
-G = (somme des numéros d'inscription Esprit, chiffres seuls) mod 10000.
-Chaque groupe a donc son propre entrepôt : remplacez 2026 par votre G.
 
-Pour changer de graine :
-1. mettre le nouveau G dans `comparaison_q4.py` et `diagonales.py` ;
-2. redessiner l'entrepôt (ici pour G = 1234) :
-   `python3 -c "from entrepot import construire; construire(1234).afficher(fichier='docs/entrepot_1234.png')"` ;
-3. lancer `python3 comparaison_q4.py` et reporter les chiffres dans `docs/explications.md`
-   (avec k, le nombre de passages et la figure BFS / DFS) ;
-4. mettre à jour la première ligne et l'image de ce README.
+G = (somme des numéros d'inscription Esprit, chiffres seuls) mod 10000.
+
+Pour la changer : modifier `graine.py` et la première ligne de ce README, puis régénérer les
+résultats (voir [`partie1/README.md`](partie1/README.md)).

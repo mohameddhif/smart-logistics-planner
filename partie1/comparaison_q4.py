@@ -1,6 +1,7 @@
 """Question 4 : BFS et DFS sur le labyrinthe parfait puis sur l'entrepôt ouvert."""
-from entrepot import POINTS, Entrepot, construire
-from pile_file import File, Pile
+from graine import G
+from partie1.entrepot import POINTS, Entrepot, construire
+from partie1.pile_file import File, Pile
 
 
 def chercher(e, depart, arrivee, frontiere, ajouter, retirer):
@@ -30,7 +31,6 @@ def dfs(e, depart, arrivee):
 
 
 if __name__ == "__main__":
-    G = 2026  # remplacer par la graine du groupe
     parfait = Entrepot(16, 24, G)
     parfait.generer_dfs()
     for nom, e in [("parfait", parfait), ("ouvert", construire(G))]:

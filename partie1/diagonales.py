@@ -2,7 +2,8 @@
 
 Règle choisie : une diagonale est permise si un des deux trajets "en L" est libre.
 """
-from entrepot import construire
+from graine import G
+from partie1.entrepot import construire
 
 
 def voisins_avec_diagonales(e, case):
@@ -16,5 +17,5 @@ def voisins_avec_diagonales(e, case):
 
 
 if __name__ == "__main__":
-    e = construire(2026)
+    e = construire(G)
     print(voisins_avec_diagonales(e, (8, 23)))

@@ -1,7 +1,7 @@
 """Questions 3 à 5 : génération, coûts et affichage de l'entrepôt."""
 import random
 
-from pile_file import Pile
+from partie1.pile_file import Pile
 
 # Les 12 points d'intérêt (indice = numéro du point, 0 = quai d'expédition).
 POINTS = [(8, 23), (1, 3), (2, 11), (1, 20), (5, 6), (6, 15),

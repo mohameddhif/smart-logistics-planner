@@ -8,7 +8,7 @@
 - **Pourquoi la liste des murs est-elle ordonnée ?** Pour que le tirage donne le même résultat à chaque exécution.
 
 ## Modifications en direct
-| Demande | Où modifier dans `entrepot.py` |
+| Demande | Où modifier dans `partie1/entrepot.py` |
 |---|---|
 | Changer un coût | `COUT_ALLEE`, `COUT_GLISSANT`, `COUT_ENCOMBRE` |
 | Élargir la zone encombrée | `RAYON_ENCOMBRE` |

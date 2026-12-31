@@ -1,7 +1,7 @@
-"""Tests de la partie 1 : python3 test_partie1.py"""
-from comparaison_q4 import bfs, dfs
-from entrepot import POINTS, Entrepot, construire
-from pile_file import File, Pile
+"""Tests de la partie 1 : python3 -m partie1.test_partie1 (depuis la racine)"""
+from partie1.comparaison_q4 import bfs, dfs
+from partie1.entrepot import POINTS, Entrepot, construire
+from partie1.pile_file import File, Pile
 
 
 def leve_index_error(f):
