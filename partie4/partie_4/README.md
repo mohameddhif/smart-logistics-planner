@@ -1,58 +1,26 @@
-# Partie 4 : Résolution du problème de rangement (CSP)
+# Partie 4 — Le rayonnage (Q19 à Q23)
 
-## Présentation
+Cette partie est autonome : elle n'importe aucun module des parties 1, 2 ou 3.
 
-Cette partie consiste à modéliser et résoudre un problème de rangement de palettes dans un entrepôt en utilisant les techniques de **Constraint Satisfaction Problems (CSP)**.
+## Fichiers
+- `csp.py` : classe CSP, modélisation, backtracking, MRV/degré, forward checking, AC-3 et caméra.
+- `test_partie4.py` : tests automatiques des règles et des variantes.
 
-L'objectif est d'attribuer une position à chaque palette tout en respectant l'ensemble des contraintes définies dans l'énoncé.
-
-## Objectifs
-
-- Modéliser le problème sous forme de CSP.
-- Implémenter une résolution par Backtracking.
-- Améliorer la recherche avec les heuristiques MRV et Degree.
-- Utiliser le Forward Checking pour réduire les domaines.
-- Implémenter l'algorithme AC-3 pour assurer la cohérence des arcs.
-- Étudier l'impact des contraintes supplémentaires liées aux caméras.
-
-## Structure des fichiers
-
-| Fichier | Description |
-|---|---|
-| `csp.py` | Implémentation du modèle CSP et des algorithmes de résolution. |
-| `test_partie4.py` | Tests permettant de vérifier le fonctionnement des algorithmes. |
-| `explications.md` | Explication détaillée de la modélisation et des méthodes utilisées. |
-| `mesures.py` | Exécution des expériences et comparaison des performances. |
-
-## Questions traitées
-
-### Question 19 : Modélisation du CSP
-Définition des variables, des domaines et des contraintes du problème. Implémentation d'une classe CSP générique.
-
-### Question 20 : Backtracking
-Résolution du problème par recherche exhaustive avec un ordre fixe des variables et des valeurs. Comptage des nœuds visités et des retours en arrière.
-
-### Question 21 : Optimisation de la recherche
-Amélioration du Backtracking à l'aide de :
-- MRV (Minimum Remaining Values).
-- Degree Heuristic.
-- Forward Checking.
-
-### Question 22 : Algorithme AC-3
-Application de l'algorithme AC-3 pour réduire les domaines des variables avant la recherche et améliorer l'efficacité de la résolution.
-
-### Question 23 : Contraintes des caméras
-Ajout de contraintes supplémentaires liées à la surveillance de certaines positions, puis étude de leur impact sur la cohérence des domaines et la recherche de solutions.
-
-## Exécution
-
-Depuis la racine du projet, les commandes suivantes permettent d'exécuter les tests et les mesures :
-
+## Lancement depuis la racine du dépôt
 ```bash
-python -m unittest partie4.test_partie4
-python partie4/mesures.py
+python -m partie4.csp
+python -m partie4.test_partie4
 ```
 
-## Conclusion
+## Modélisation
+Variables dans l'ordre imposé : `FR, UR, CH, LO, FG, EL, VR`.
+Les domaines unaires appliquent les règles 2, 3, 4, 6 et 7. La règle « tous différents » est encodée par une contrainte binaire `!=` entre chaque paire de palettes. Les règles 5, 8, 9, 10 et 11 sont également des contraintes binaires.
 
-Cette partie met en pratique les principales techniques de résolution des CSP, depuis la modélisation du problème jusqu'à l'optimisation de la recherche. Elle permet également de comparer différentes stratégies et d'étudier l'effet de contraintes supplémentaires sur la recherche de solutions.
+## Conventions de mesure
+- `nodes` : appels récursifs de backtracking, appel initial compris.
+- `backtracks` : nœuds non terminaux qui ne produisent aucune solution.
+- Les valeurs sont essayées dans l'ordre croissant. MRV choisit le plus petit domaine restant ; en cas d'égalité, le degré choisit la variable ayant le plus de voisins non affectés ; le dernier départage suit l'ordre initial.
+- Forward checking retire les valeurs incompatibles des domaines des voisins après chaque affectation.
+- AC-3 modifie les domaines du CSP fourni et renvoie `False` si un domaine devient vide.
+
+Les temps sont mesurés localement et peuvent varier selon l'ordinateur. Le nombre de solutions doit rester identique pour toutes les variantes de Q21.
